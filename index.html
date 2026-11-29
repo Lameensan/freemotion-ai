@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101426">
+<title>FreeMotion AI</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#101426;color:white}
+header{padding:20px;background:#1b2239;font-size:23px;font-weight:bold;color:#8da8ff}
+main{max-width:650px;margin:auto;padding:20px}
+h1{font-size:30px;margin:25px 0 12px}
+p{color:#bbc4db;line-height:1.6}
+.card{background:#1b2239;padding:20px;border-radius:15px;margin:20px 0}
+label{display:block;margin:15px 0 8px}
+textarea,select,input{width:100%;padding:14px;border-radius:9px;border:1px solid #455070;background:#101426;color:white}
+textarea{height:120px}
+button{width:100%;padding:15px;margin-top:18px;border:0;border-radius:9px;background:#718fff;color:white;font-weight:bold;font-size:16px}
+#status{margin-top:15px;color:#a9bcff}
+.preview{margin-top:15px;min-height:150px;background:#101426;border:1px dashed #65708f;border-radius:10px;padding:20px;text-align:center}
+footer{text-align:center;padding:25px;color:#aab3ca}
+</style>
+</head>
+<body>
+<header>🎬 FreeMotion AI</header>
+<main>
+<h1>Create Videos with AI</h1>
+<p>Turn your ideas and pictures into amazing videos.</p>
+
+<section class="card">
+<h2>Create Your Video</h2>
+
+<label>Video Type</label>
+<select id="mode">
+<option>Text to Video</option>
+<option>Image to Video</option>
+<option>Cartoon Animation</option>
+<option>Realistic Cinematic Video</option>
+<option>Story to Video</option>
+</select>
+
+<label>Describe Your Video</label>
+<textarea id="prompt" placeholder="Describe the video you want AI to create..."></textarea>
+
+<label>Duration</label>
+<select id="duration">
+<option>30 Seconds</option>
+<option>1 Minute</option>
+<option>2 Minutes</option>
+</select>
+
+<label>Upload Image</label>
+<input type="file" id="image" accept="image/*">
+
+<button onclick="generateVideo()">✨ Generate Video</button>
+<p id="status"></p>
+</section>
+
+<section class="card">
+<h2>Video Preview</h2>
+<div class="preview" id="preview">
+Your video will appear here.
+</div>
+</section>
+</main>
+<footer>FreeMotion AI © 2026</footer>
+
+<script>
+function generateVideo(){
+const prompt=document.getElementById("prompt").value.trim();
+const status=document.getElementById("status");
+if(!prompt){
+status.textContent="Please describe your video first.";
+return;
+}
+status.textContent="Your request is ready. AI generation will be connected in the next development stage.";
+}
+</script>
+</body>
+</html>
